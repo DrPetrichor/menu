@@ -110,7 +110,7 @@ const menuData = [
     },
     {
         id: 9,
-        title: "Smoked Rosemary Old Fashioned",
+        title: "Wisky",
         price: 24000,
         category: "drinks",
         description: "Premium single-barrel bourbon whiskey, Angostura bitters, and a touch of demerara sugar syrup. Smoked tableside with applewood chips and served over a crystal clear ice sphere, garnished with a singed rosemary sprig.",
@@ -123,7 +123,7 @@ const menuData = [
     },
     {
         id: 10,
-        title: "Passionfruit Coconut Mocktail",
+        title: "Rakı",
         price: 13000,
         category: "drinks",
         description: "A refreshing tropical blend of fresh passionfruit purée, organic coconut milk cream, fresh lime juice, and organic agave nectar. Shaken and served cold over crushed ice with a fresh mint sprig.",
