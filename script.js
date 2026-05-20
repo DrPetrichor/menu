@@ -7,7 +7,7 @@ const menuData = [
     {
         id: 1,
         title: "Burrata & Heirloom Tomatoes",
-        price: 16.00,
+        price: 21000,
         category: "starters",
         description: "Creamy Italian burrata served over a bed of marinated heirloom cherry tomatoes, drizzled with aged balsamic glaze, wild basil pesto, and served with toasted rustic sourdough bread.",
         tags: ["vegetarian"],
@@ -20,7 +20,7 @@ const menuData = [
     {
         id: 2,
         title: "Pan-Seared Atlantic Scallops",
-        price: 19.00,
+        price: 25000,
         category: "starters",
         description: "Sweet Atlantic scallops pan-seared to golden perfection, served over a silky cauliflower purée, crispy smoked pancetta crumbles, and a drizzle of chive-infused olive oil.",
         tags: ["gf"],
@@ -33,7 +33,7 @@ const menuData = [
     {
         id: 3,
         title: "Crispy Truffle Fries",
-        price: 12.00,
+        price: 15000,
         category: "starters",
         description: "Double-cooked crispy Russet potatoes tossed in premium white truffle oil, shaved Pecorino Romano cheese, and fresh Italian parsley. Served with a side of house-made garlic aioli.",
         tags: ["vegetarian"],
@@ -46,7 +46,7 @@ const menuData = [
     {
         id: 4,
         title: "Slow-Cooked Ribeye Steak",
-        price: 42.00,
+        price: 55000,
         category: "mains",
         description: "45-day dry-aged 14oz prime ribeye steak cooked to your liking, glazed in fresh rosemary-garlic butter, served with charred asparagus stalks and buttery roasted fingerling potatoes.",
         tags: ["gf"],
@@ -59,7 +59,7 @@ const menuData = [
     {
         id: 5,
         title: "Pan-Roasted Wild Salmon",
-        price: 36.00,
+        price: 48000,
         category: "mains",
         description: "Sustainably caught wild salmon fillet with a crispy skin, resting on a bed of warm quinoa salad with asparagus, sweet cherry tomatoes, and a light lemon-dill cream reduction.",
         tags: ["gf"],
@@ -72,7 +72,7 @@ const menuData = [
     {
         id: 6,
         title: "Handmade Gnocchi & Truffle Mushroom",
-        price: 28.00,
+        price: 38000,
         category: "mains",
         description: "Pillow-soft potato gnocchi tossed with a delicious medley of sautéed wild chanterelle and cremini mushrooms, bathed in a rich black truffle cream sauce, finished with shaved aged Pecorino Romano.",
         tags: ["vegetarian"],
@@ -85,7 +85,7 @@ const menuData = [
     {
         id: 7,
         title: "Decadent Chocolate Lava Cake",
-        price: 14.00,
+        price: 18000,
         category: "desserts",
         description: "Rich Belgian dark chocolate cake with a warm, liquid chocolate center. Served with a scoop of Madagascar vanilla bean gelato and a fresh, tart raspberry coulis.",
         tags: ["vegetarian"],
@@ -98,7 +98,7 @@ const menuData = [
     {
         id: 8,
         title: "Artisanal Pistachio Tiramisu",
-        price: 13.00,
+        price: 17000,
         category: "desserts",
         description: "A modern twist on the classic Italian dessert. Espresso-soaked ladyfingers layered with a luxurious pistachio mascarpone cream, topped with crushed Sicilian pistachios.",
         tags: ["vegetarian"],
@@ -111,7 +111,7 @@ const menuData = [
     {
         id: 9,
         title: "Smoked Rosemary Old Fashioned",
-        price: 18.00,
+        price: 24000,
         category: "drinks",
         description: "Premium single-barrel bourbon whiskey, Angostura bitters, and a touch of demerara sugar syrup. Smoked tableside with applewood chips and served over a crystal clear ice sphere, garnished with a singed rosemary sprig.",
         tags: ["vegan"],
@@ -124,7 +124,7 @@ const menuData = [
     {
         id: 10,
         title: "Passionfruit Coconut Mocktail",
-        price: 10.00,
+        price: 13000,
         category: "drinks",
         description: "A refreshing tropical blend of fresh passionfruit purée, organic coconut milk cream, fresh lime juice, and organic agave nectar. Shaken and served cold over crushed ice with a fresh mint sprig.",
         tags: ["vegan", "gf"],
@@ -142,20 +142,6 @@ const searchInput = document.getElementById('search-input');
 const clearSearchBtn = document.getElementById('clear-search');
 const categoryTabs = document.querySelectorAll('.category-tab');
 const noResultsContainer = document.getElementById('no-results');
-
-// Modal Elements
-const detailsModal = document.getElementById('details-modal');
-const modalCloseBtn = document.getElementById('modal-close');
-const modalImg = document.getElementById('modal-img');
-const modalPriceBadge = document.getElementById('modal-price-badge');
-const modalTags = document.getElementById('modal-tags');
-const modalTitle = document.getElementById('modal-title');
-const modalCategory = document.getElementById('modal-category');
-const modalDesc = document.getElementById('modal-desc');
-const modalIngredients = document.getElementById('modal-ingredients');
-const modalCalories = document.getElementById('modal-calories');
-const modalAllergens = document.getElementById('modal-allergens');
-const modalPrepTime = document.getElementById('modal-preptime');
 
 // Theme Elements
 const themeToggleBtn = document.getElementById('theme-toggle');
@@ -247,23 +233,6 @@ function setupEventListeners() {
             filterMenu();
         });
     });
-
-    // Close Modal Events
-    modalCloseBtn.addEventListener('click', closeModal);
-    
-    // Close modal on background overlay click
-    detailsModal.addEventListener('click', (e) => {
-        if (e.target === detailsModal) {
-            closeModal();
-        }
-    });
-
-    // Close modal on Escape key press
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && detailsModal.classList.contains('active')) {
-            closeModal();
-        }
-    });
 }
 
 // ==========================================================================
@@ -283,8 +252,7 @@ function renderMenu(items) {
         // Create card element
         const card = document.createElement('article');
         card.className = 'menu-card';
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-label', `${item.title}, Price: $${item.price}`);
+        card.setAttribute('aria-label', `${item.title}, Price: ${item.price.toLocaleString()} IQD`);
         
         // Generate Dietary Tags Markup
         const tagsMarkup = item.tags.map(tag => {
@@ -296,7 +264,7 @@ function renderMenu(items) {
         card.innerHTML = `
             <div class="card-img-container">
                 <img class="menu-card-img" src="${item.image}" alt="${item.title}" loading="lazy">
-                <span class="price-tag">$${item.price.toFixed(2)}</span>
+                <span class="price-tag">${item.price.toLocaleString()} IQD</span>
             </div>
             <div class="card-body">
                 <div class="card-header-row">
@@ -308,23 +276,9 @@ function renderMenu(items) {
                 <p class="card-desc">${item.description}</p>
                 <div class="card-footer">
                     <span class="card-category">${item.category}</span>
-                    <span class="card-action-link">
-                        View Details
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </span>
                 </div>
             </div>
         `;
-
-        // Card Click/Enter events to open detail modal
-        card.addEventListener('click', () => openModal(item));
-        card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                openModal(item);
-            }
-        });
 
         menuGrid.appendChild(card);
     });
@@ -352,51 +306,3 @@ function filterMenu() {
     }, 200);
 }
 
-// ==========================================================================
-// Modal Control (Open / Close Details)
-// ==========================================================================
-function openModal(item) {
-    // Populate Modal Content
-    modalImg.src = item.image;
-    modalImg.alt = item.title;
-    modalPriceBadge.textContent = `$${item.price.toFixed(2)}`;
-    modalTitle.textContent = item.title;
-    modalCategory.textContent = item.category;
-    modalDesc.textContent = item.description;
-    modalIngredients.textContent = item.ingredients;
-    modalCalories.textContent = item.calories;
-    modalAllergens.textContent = item.allergens;
-    modalPrepTime.textContent = item.preptime;
-
-    // Populate Dietary tags inside modal
-    modalTags.innerHTML = item.tags.map(tag => {
-        let tagLabel = tag.toUpperCase();
-        if (tag === 'gf') tagLabel = 'Gluten-Free';
-        return `<span class="diet-tag ${tag}">${tagLabel}</span>`;
-    }).join('');
-
-    // Toggle Visibility
-    detailsModal.classList.add('active');
-    detailsModal.setAttribute('aria-hidden', 'false');
-    
-    // Disable body scrolling and keep scrollbar padding
-    const scrollBarWidth = window.innerWidth - document.documentElement.clientWidth;
-    document.body.style.overflow = 'hidden';
-    document.body.style.paddingRight = `${scrollBarWidth}px`;
-
-    // Focus on close button for accessibility
-    setTimeout(() => {
-        modalCloseBtn.focus();
-    }, 100);
-}
-
-function closeModal() {
-    detailsModal.classList.remove('active');
-    detailsModal.setAttribute('aria-hidden', 'true');
-    
-    // Restore scrolling and layout padding
-    setTimeout(() => {
-        document.body.style.overflow = '';
-        document.body.style.paddingRight = '';
-    }, 300);
-}

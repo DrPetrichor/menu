@@ -472,7 +472,7 @@ input:focus, button:focus-visible {
     display: flex;
     flex-direction: column;
     position: relative;
-    cursor: pointer;
+    cursor: default;
     box-shadow: 0 8px 30px var(--shadow-soft);
     transition: transform var(--transition-bounce), box-shadow var(--transition-bounce), border-color var(--transition-bounce), background-color var(--transition-smooth);
 }
